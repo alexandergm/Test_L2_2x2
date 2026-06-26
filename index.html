@@ -231,13 +231,13 @@
     
     const feedback = document.getElementById('feedback-text');
     if (score === totalQuestions) {
-      feedback.textContent = "Отлично! 8 из 8. Ты полностью усвоил первый урок! 🖥️";
+      feedback.textContent = "Отлично! 8 из 8. Ты полностью усвоил(-а) первый урок! 🖥️";
       feedback.style.color = "#a7f3d0";
     } else if (score >= 5) {
       feedback.textContent = "Хороший результат! Большинство вопросов отвечено верно. 👍";
       feedback.style.color = "#ffaa00";
     } else {
-      feedback.textContent = "Стоит заглянуть в шпаргалку и попробовать еще раз! 🛠️";
+      feedback.textContent = "Не плохо! Постарайся быть немного внимательней. 👍";
       feedback.style.color = "#ff007f";
     }
     
