@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест: Урок 1 (HTML и Машина Времени)</title>
+  <style>
+    body {
+      background-color: #0f141c;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 30px;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #00f0ff;
+      text-align: center;
+      font-size: 28px;
+      text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+      border-bottom: 2px dashed #1e293b;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+    .quiz-card {
+      background: #1e2530;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-title {
+      color: #ffaa00;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .options-list {
+      list-style-type: none;
+      padding: 0;
+    }
+    .option-item {
+      margin-bottom: 10px;
+    }
+    .option-item label {
+      display: block;
+      background: #151922;
+      padding: 12px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      font-size: 15px;
+    }
+    .option-item label:hover {
+      background: #1e293b;
+      border-color: #00f0ff;
+    }
+    .option-item input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #00f0ff;
+    }
+    .btn-submit {
+      display: block;
+      width: 100%;
+      background: #ff007f;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+      transition: background 0.2s;
+    }
+    .btn-submit:hover {
+      background: #e00070;
+    }
+    #result-box {
+      display: none;
+      background: #1e2230;
+      border-left: 5px solid #00f0ff;
+      border-radius: 4px;
+      padding: 25px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    .result-score {
+      font-size: 36px;
+      color: #00f0ff;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🚀 Тест по Уроку 1: Основы HTML</h1>
+
+    <form id="quiz-form">
+      <div class="quiz-card">
+        <div class="question-title">1. Как называются компьютеры, на которых хранятся все сайты в интернете?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q1" value="1"> Серверы</label></li>
+            <li class="option-item"><label><input type="radio" name="q1" value="0"> Браузеры</label></li>
+            <li class="option-item"><label><input type="radio" name="q1" value="0"> Роутеры</label></li>
+          </ul>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-title">2. Как называется процесс, когда браузер переводит текстовый код в красивую картинку сайта?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q2" value="0"> Сохранение</label></li>
+            <li class="option-item"><label><input type="radio" name="q2" value="1"> Рендеринг</label></li>
+            <li class="option-item"><label><input type="radio" name="q2" value="0"> Программирование</label></li>
+          </ul>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-title">3. Внутри какого тега живет всё то, что мы ВИДИМ глазами на странице сайта?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q3" value="0"> &lt;HEAD&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q3" value="0"> &lt;HTML&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q3" value="1"> &lt;BODY&gt;</label></li>
+          </ul>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-title">4. Какая палочка ставится в закрывающемся теге?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q4" value="1"> Слэш (прямая косая палочка /)</label></li>
+            <li class="option-item"><label><input type="radio" name="q4" value="0"> Бэкслэш (обратная палочка \)</label></li>
+            <li class="option-item"><label><input type="radio" name="q4" value="0"> Дефис (-)</label></li>
+          </ul>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-title">5. Какой заголовок самый МАЛЕНЬКИЙ по размеру шрифта?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q5" value="0"> &lt;h1&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q5" value="1"> &lt;h6&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q5" value="0"> &lt;h3&gt;</label></li>
+          </ul>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-title">6. С помощью какого тега создается обычный текст (абзац)?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q6" value="1"> &lt;p&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q6" value="0"> &lt;b&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q6" value="0"> &lt;i&gt;</label></li>
+          </ul>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-title">7. Где именно внутри тега прописываются атрибуты (настройки вроде bgcolor)?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q7" value="0"> В самом конце документа</label></li>
+            <li class="option-item"><label><input type="radio" name="q7" value="1"> Внутри первой, открывающей скобки через пробел</label></li>
+            <li class="option-item"><label><input type="radio" name="q7" value="0"> Внутри закрывающего тега после слэша</label></li>
+          </ul>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-title">8. Какой тег используется для добавления картинки на сайт и является одиночным?</div>
+          <ul class="options-list">
+            <li class="option-item"><label><input type="radio" name="q8" value="0"> &lt;font&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q8" value="1"> &lt;img&gt;</label></li>
+            <li class="option-item"><label><input type="radio" name="q8" value="0"> &lt;body&gt;</label></li>
+          </ul>
+      </div>
+
+      <button type="submit" class="btn-submit">Проверить ответы</button>
+    </form>
+
+    <div id="result-box">
+      <h2>🎉 Тест завершен!</h2>
+      <p>Твой итоговый балл:</p>
+      <div class="result-score" id="score-text">0 / 8</div>
+      <p id="feedback-text"></p>
+    </div>
+  </div>
+
+  <script>
+  // 1. Блокируем клик правой кнопкой мыши (контекстное меню)
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+
+  // 2. Блокируем горячие клавиши разработчика
+  document.addEventListener('keydown', function(e) {
+    // Блокируем F12
+    if (e.key === 'F12') {
+      e.preventDefault();
+      return false;
+    }
+    
+    // Блокируем Ctrl+Shift+I (Инспект), Ctrl+Shift+J (Консоль), Ctrl+U (Исходный код)
+    if (e.ctrlKey && (e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j') || (e.key === 'U' || e.key === 'u'))) {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  // 3. Логика работы самого теста (остается прежней)
+  document.getElementById('quiz-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const totalQuestions = 8;
+    let score = 0;
+    
+    for(let i = 1; i <= totalQuestions; i++) {
+      const answer = document.querySelector(`input[name="q${i}"]:checked`);
+      if (answer && answer.value === "1") {
+        score++;
+      }
+    }
+    
+    document.getElementById('quiz-form').style.display = 'none';
+    const resultBox = document.getElementById('result-box');
+    resultBox.style.display = 'block';
+    
+    document.getElementById('score-text').textContent = `${score} / ${totalQuestions}`;
+    
+    const feedback = document.getElementById('feedback-text');
+    if (score === totalQuestions) {
+      feedback.textContent = "Отлично! 8 из 8. Ты полностью усвоил первый урок! 🖥️";
+      feedback.style.color = "#a7f3d0";
+    } else if (score >= 5) {
+      feedback.textContent = "Хороший результат! Большинство вопросов отвечено верно. 👍";
+      feedback.style.color = "#ffaa00";
+    } else {
+      feedback.textContent = "Стоит заглянуть в шпаргалку и попробовать еще раз! 🛠️";
+      feedback.style.color = "#ff007f";
+    }
+    
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
